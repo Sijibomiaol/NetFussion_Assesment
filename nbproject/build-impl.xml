@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="NetFussion_Assesment-impl" basedir="..">
+    <property file="nbproject/project.properties"/>
+    
+    <target name="default" depends="dist"/>
+    
+    <target name="init">
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${build.web.dir}"/>
+        <mkdir dir="${build.web.dir}/WEB-INF"/>
+        <mkdir dir="${build.web.dir}/WEB-INF/classes"/>
+        <mkdir dir="${build.web.dir}/WEB-INF/lib"/>
+        <mkdir dir="${dist.dir}"/>
+        <mkdir dir="${build.test.classes.dir}"/>
+    </target>
+    
+    <target name="compile" depends="init">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" 
+               source="${javac.source}" target="${javac.target}"
+               includeantruntime="false" debug="${javac.debug}">
+            <classpath>
+                <pathelement location="lib/postgresql-42.7.1.jar"/>
+                <pathelement location="lib/servlet-api.jar"/>
+                <pathelement location="lib/jsp-api.jar"/>
+            </classpath>
+        </javac>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.dir}" excludes="**/*.java"/>
+        </copy>
+    </target>
+    
+    <target name="dist" depends="compile">
+        <copy todir="${build.web.dir}">
+            <fileset dir="${web.docbase.dir}"/>
+        </copy>
+        <copy todir="${build.web.dir}/WEB-INF/classes">
+            <fileset dir="${build.classes.dir}"/>
+        </copy>
+        <copy todir="${build.web.dir}/WEB-INF/lib">
+            <fileset file="lib/postgresql-42.7.1.jar"/>
+        </copy>
+        <war destfile="${dist.dir}/${war.name}" webxml="${build.web.dir}/WEB-INF/web.xml">
+            <fileset dir="${build.web.dir}"/>
+        </war>
+    </target>
+    
+    <target name="run" depends="dist">
+        <copy file="${dist.dir}/${war.name}" todir="${j2ee.server.home}/webapps"/>
+    </target>
+    
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>
